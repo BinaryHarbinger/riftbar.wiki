@@ -1,3 +1,6 @@
 Welcome to the riftbar wiki!
 
-* Wiki might have missing features.
+* Wiki isn't completed yet.
+
+> [!WARNING]
+> Wiki is only compatiable with v0.1.4 or later
