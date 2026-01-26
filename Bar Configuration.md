@@ -24,6 +24,8 @@ Bar configuration is pretty simple.
 |position | String |`"top"`| Determines where to place bar available values are: `"top", "bottom"`|
 |layer | String |`"top"`| Determines which layer to place bar available values are: `"top", "bottom", "overlay", "background"`|
 
+Available css nodes are: `.riftbar`
+You should set margins and bar height using this css class.
 
 Example:
 ```toml
@@ -43,6 +45,9 @@ Configuration for Network Module
 |tooltip| bool |`true`| Whatever to display tooltip on hover or not.|
 |on_click|String|`""`|Command to run when module clicked with LMB.|
 |interface|String|`""`|Choose a specific network interface.|
+
+Available css nodes are: `.module, network`
+Available css childs are: `label`
 
 Example:
 ```toml
@@ -68,9 +73,12 @@ Configuration for Audio Module
 |on_click|String|Toggles mute|Command to run when module clicked with LMB.|
 |on_click_right |String|`""`|Command to run when module clicked with RMB.|
 |on_click_middle|String|`""`|Command to run when module clicked with MMB.|
-|on_scroll_up|String|Increases volume by scroll_step|Command to run when module scrolled up.|
-|on_scroll_down|String|Reduces volume by scroll_step|Command to run when module scrolled down.|
+|scroll_up|String|Increases volume by scroll_step|Command to run when module scrolled up.|
+|scroll_down|String|Reduces volume by scroll_step|Command to run when module scrolled down.|
 |scroll_step|int|`5`|How many steps to apply when scrolling. (Won't work with commands.)|
+
+Available css nodes are: `.module, .audio`
+Available css childs are: `label`
 
 Example:
 ```toml
@@ -84,6 +92,33 @@ on_click_right = "nohup foot --override=colors.alpha=1 --app-id=binarydotsTUI -e
 on_scroll_up = ""  # Default: increase volume by scroll_step
 on_scroll_down = ""  # Default: decrease volume by scroll_step
 scroll_step = 5  # Volume change step (percentage)
+```
+
+## Battery
+Configuration for Battery Module
+| option           | typeof  | default      | description |
+| ---------------- | ------- | -------------| ----------- |
+|format|String|`"{icon} {capacity}%"`|Set custom format for audio module. Available placeholders are: 'id, icon'.|
+|icons |Array of String|`["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂁", "󰂂", "󰁹"]`| Array of strings. Module determines which to display displayed based on current capacity.|
+|charging_icon|String|`"󰂄"`|Charing icon.|
+|not_charging_icon|String|`"󱟤"`|Not charing icon.|
+|interval|int|`30`|This modules uses polling. Considered type is seconds.|
+|tooltip|bool|`true`|Whatever to display tooltip on hover or not.|
+|on_click|String|`""`|Command to run when module clicked with LMB.|
+
+Available css nodes are: `.module, .battery`
+Available css childs are: `label`
+
+Example:
+```toml
+[battery]
+format = "{icon}"
+icons = ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂁", "󰂂", "󰁹"]
+charging_icon = "󰂄"
+not_charging_icon = "󱟤"
+on_click = "bash ~/Dotfiles/scripts/quickcenter.sh &  ewwii close calendar"
+interval = 30
+tooltip = true
 ```
 ## Workspaces (Only supports Hyprland at the moment)
 
@@ -105,7 +140,8 @@ format = "{id} {icon}"
 min_workspace_count = 4
 workspace_formating = { 1 = "一", 2 = "二", 3 = "三", 4 = "四", 5 = "五", 6 = "六", 7 = "七", 8 = "八", 9 = "九", 10 = "十"}
 ```
-
+Available css nodes are: `.workspaces`
+Available css childs are: `button`
 ## Active Window
 
 Displays active windows propeties.
@@ -116,6 +152,9 @@ Displays active windows propeties.
 |tooltip|bool |`false`| Whatever to display tooltip or not|
 |on_click|String|`""`|Command to run when module clicked with LMB.|
 
+Available css nodes are: `.module, .active-window`
+Available css childs are: `label`
+
 Example: 
 ```toml
 [active_window]
@@ -124,4 +163,34 @@ tooltip = false                 # Shows tooltip when hovered
 on_click = ""                   # Command to run when clicked
 no_window_format = "No Window"  # Text to display when there is no active window
 ```
+## Custom Module
+Configuration for Custom Module
+| option           | typeof  | default      | description |
+| ---------------- | ------- | -------------| ----------- |
+|format|String|`"{}"`|Set custom format for custom module. Available placeholders are: '{}'.|
+|interval|int|`1`|This modules uses polling. Considered type is seconds.|
+|on_click|String|`""`|Command to run when module clicked with LMB.|
+|on_click_right |String|`""`|Command to run when module clicked with RMB.|
+|on_click_middle|String|`""`|Command to run when module clicked with MMB.|
+|scroll_up|String|`""`|Command to run when module scrolled up.|
+|scroll_down|String|`""`|Command to run when module scrolled down.|
+|exec|String|`""`|Output of this command replaces format place holder `{}`.|
 
+Available css nodes are: `.custom-module, custom-{module_name}`
+Available css childs are: `label`
+
+Example:
+```toml
+modules_right = ["custom/arch", "custom/mako"]
+
+[custom_modules.arch]
+on_click = "~/Dotfiles/bin/launchrofi --menu"
+format = " "
+
+[custom_modules.mako]
+on_click = "bash ~/Dotfiles/config/mako/scripts/walker.sh"
+on_click_right = "bash ~/Dotfiles/config/mako/scripts/riftbar.sh -d"
+exec = "~/Dotfiles/config/mako/scripts/riftbar.sh"
+interval = 1
+format = "{}"
+```
