@@ -163,6 +163,21 @@ tooltip = false                 # Shows tooltip when hovered
 on_click = ""                   # Command to run when clicked
 no_window_format = "No Window"  # Text to display when there is no active window
 ```
+## Tray 
+Configuration for Tray Module
+| option           | typeof  | default      | description |
+| ---------------- | ------- | -------------| ----------- |
+|spacing|int|`5`|Sets spacing between tray items.|
+|icon_size|int|`32`|Sets size of tray icons.|
+
+Available css nodes are: `.tray, .tray-menu`
+
+Exapmle:
+```toml
+[tray]
+icon_size = 20
+spacing = 2
+```
 ## Custom Module
 Configuration for Custom Module
 | option           | typeof  | default      | description |
