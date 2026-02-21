@@ -254,7 +254,6 @@ Configuration for Box Module(s)
 |transition|String|`""`|Type of transition. Available transitions are: `slide_left, slide_right, slide_up, slide_down, crossfade`|
 |transition_duration|int|20|Duration of transition from milliseconds|
 |reveal_on_hover|bool|`false`|Reveals childrens on hover instead of clicking.|
-|on_click|String|`""`|Command to run when module clicked with LMB.|
 
 Name will change according to definition.
 
