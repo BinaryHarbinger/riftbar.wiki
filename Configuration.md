@@ -24,7 +24,7 @@ Bar configuration is pretty simple.
 |position | String |`"top"`| Determines where to place bar available values are: `"top", "bottom"`|
 |layer | String |`"top"`| Determines which layer to place bar available values are: `"top", "bottom", "overlay", "background"`|
 
-Available css nodes are: `.riftbar`
+Available css classes are: `.riftbar`
 You should set margins and bar height using this css class.
 
 Example:
@@ -38,7 +38,7 @@ Configuration for Network Module
 | option           | typeof  | default      | description |
 | ---------------- | ------- | -------------| ----------- |
 |format|  String|`"{icon} {essid}"`|Set custom format for all workspaces. Available placeholders are: 'icons, essid, signalstrength, ifname, ifaddr'.|
-|active_icons | Array of String |`["󰤯","󰤟","󰤢","󰤥","󰤨"]`|Array of strings. Module determines which to display displayed based on signal strength.|
+|active_icons | Array of Strings |`["󰤯","󰤟","󰤢","󰤥","󰤨"]`|Array of strings. Module determines which to display displayed based on signal strength.|
 |ethernet_icon| String |`""`| Ethernet icon.|
 |disconnected_icon| String |`"󰌙"`| Diconnected icon.|
 |interval| int |`5`| This modules uses polling. Considered type is seconds.|
@@ -46,7 +46,7 @@ Configuration for Network Module
 |on_click|String|`""`|Command to run when module clicked with LMB.|
 |interface|String|`""`|Choose a specific network interface.|
 
-Available css nodes are: `.module, network`
+Available css classes are: `.module, network`
 Available css childs are: `label`
 
 Example:
@@ -66,9 +66,9 @@ Configuration for Audio Module
 | option           | typeof  | default      | description |
 | ---------------- | ------- | -------------| ----------- |
 |format|String|`"{icon} {volume}%"`|Set custom format for audio module. Available placeholders are: 'id, icon'.|
-|icons |Array of String|`[", "", ""]`| Array of strings. Module determines which to display displayed based on volume.|
+|icons |Array of Strings|`[", "", ""]`| Array of strings. Module determines which to display displayed based on volume.|
 |muted_icon|String|`""`|Muted icon.|
-|interval|int|`250`|This modules uses polling. Considered type is miliseconds.|
+|interval|int|`250`|This modules uses polling. Considered type is milliseconds.|
 |tooltip|bool|`true`|Whatever to display tooltip on hover or not.|
 |on_click|String|Toggles mute|Command to run when module clicked with LMB.|
 |on_click_right |String|`""`|Command to run when module clicked with RMB.|
@@ -77,7 +77,7 @@ Configuration for Audio Module
 |scroll_down|String|Reduces volume by scroll_step|Command to run when module scrolled down.|
 |scroll_step|int|`5`|How many steps to apply when scrolling. (Won't work with commands.)|
 
-Available css nodes are: `.module, .audio`
+Available css classes are: `.module, .audio`
 Available css childs are: `label`
 
 Example:
@@ -99,14 +99,14 @@ Configuration for Battery Module
 | option           | typeof  | default      | description |
 | ---------------- | ------- | -------------| ----------- |
 |format|String|`"{icon} {capacity}%"`|Set custom format for audio module. Available placeholders are: 'id, icon'.|
-|icons |Array of String|`["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂁", "󰂂", "󰁹"]`| Array of strings. Module determines which to display displayed based on current capacity.|
+|icons |Array of Strings|`["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂁", "󰂂", "󰁹"]`| Array of strings. Module determines which to display displayed based on current capacity.|
 |charging_icon|String|`"󰂄"`|Charing icon.|
 |not_charging_icon|String|`"󱟤"`|Not charing icon.|
 |interval|int|`30`|This modules uses polling. Considered type is seconds.|
 |tooltip|bool|`true`|Whatever to display tooltip on hover or not.|
 |on_click|String|`""`|Command to run when module clicked with LMB.|
 
-Available css nodes are: `.module, .battery`
+Available css classes are: `.module, .battery`
 Available css childs are: `label`
 
 Example:
@@ -140,7 +140,7 @@ format = "{id} {icon}"
 min_workspace_count = 4
 workspace_formating = { 1 = "一", 2 = "二", 3 = "三", 4 = "四", 5 = "五", 6 = "六", 7 = "七", 8 = "八", 9 = "九", 10 = "十"}
 ```
-Available css nodes are: `.workspaces`
+Available css classes are: `.workspaces`
 Available css childs are: `button`
 ## Active Window
 
@@ -152,7 +152,7 @@ Displays active windows propeties.
 |tooltip|bool |`false`| Whatever to display tooltip or not|
 |on_click|String|`""`|Command to run when module clicked with LMB.|
 
-Available css nodes are: `.module, .active-window`
+Available css classes are: `.module, .active-window`
 Available css childs are: `label`
 
 Example: 
@@ -170,7 +170,7 @@ Configuration for Tray Module
 |spacing|int|`5`|Sets spacing between tray items.|
 |icon_size|int|`32`|Sets size of tray icons.|
 
-Available css nodes are: `.tray, .tray-menu`
+Available css classes are: `.tray, .tray-menu`
 
 Exapmle:
 ```toml
@@ -179,7 +179,7 @@ icon_size = 20
 spacing = 2
 ```
 ## Custom Module
-Configuration for Custom Module
+Configuration for Custom Module(s)
 | option           | typeof  | default      | description |
 | ---------------- | ------- | -------------| ----------- |
 |format|String|`"{}"`|Set custom format for custom module. Available placeholders are: '{}'.|
@@ -191,7 +191,7 @@ Configuration for Custom Module
 |scroll_down|String|`""`|Command to run when module scrolled down.|
 |exec|String|`""`|Output of this command replaces format place holder `{}`.|
 
-Available css nodes are: `.custom-module, custom-{module_name}`
+Available css classes are: `.custom-module, custom-{module_name}`
 Available css childs are: `label`
 
 Example:
@@ -208,4 +208,68 @@ on_click_right = "bash ~/Dotfiles/config/mako/scripts/riftbar.sh -d"
 exec = "~/Dotfiles/config/mako/scripts/riftbar.sh"
 interval = 1
 format = "{}"
+```
+
+## Box
+Configuration for Box Module(s)
+| option           | typeof  | default      | description |
+| ---------------- | ------- | -------------| ----------- |
+|modules|Array of Strings| `[""]`|Add names of modules you want in box|
+|orientation|String|`"horizontal"`|Orientation of GTK box|
+|spacing|int|`10`|Spacing between child widgets of GTK box|
+|on_click|String|`""`|Command to run when module clicked with LMB.|
+
+Name will change according to definition.
+
+Available css classes are: `.box-name, .box-widget`
+
+> [!WARNING]
+> Usage of this module differs from others please see examples bellow!
+
+Examples:
+```toml
+# CSS class for this modules will be .box-left, .box-right and .box-quicksettings
+[boxes.left]
+modules = ["custom/search", "custom/settings", "custom/arch", "custom/seperator", "active_window"]
+spacing = 2
+
+[boxes.right]
+modules = ["revealer/tray","box/quicksettings", "clock"]
+
+[boxes.quicksettings]
+modules = ["network", "audio", "battery"]
+on_click = "bash ~/Dotfiles/scripts/quickcenter.sh &  ewwii close calendar"
+spacing = 5
+orientation = "horizontal"
+```
+
+## Revealer
+Configuration for Box Module(s)
+| option           | typeof  | default      | description |
+| ---------------- | ------- | -------------| ----------- |
+|modules|Array of Strings| `[""]`|Add names of modules you want in revealer|
+|orientation|String|`"horizontal"`|Orientation of GTK revealer|
+|spacing|int|`10`|Spacing between child widgets of GTK box|
+|trigger|String|`""`|Text to show on revealer|
+|transition|String|`""`|Type of transition. Available transitions are: `slide_left, slide_right, slide_up, slide_down, crossfade`|
+|transition_duration|int|20|Duration of transition from milliseconds|
+|reveal_on_hover|bool|`false`|Reveals childrens on hover instead of clicking.|
+|on_click|String|`""`|Command to run when module clicked with LMB.|
+
+Name will change according to definition.
+
+Available css classes are: `.revealer-name, .revealer-widget`
+
+> [!WARNING]
+> Usage of this module differs from others please see examples bellow!
+
+Examples:
+```toml
+[revealers.tray]
+modules = ["tray"]
+spacing = 10
+trigger = " "  # Text/icon for the trigger button
+transition = "slide_left"  # slide_left, slide_right, slide_up, slide_down, crossfade
+transition_duration = 600  # milliseconds
+reveal_on_hover = false  # Reveal on hover instead of click
 ```
