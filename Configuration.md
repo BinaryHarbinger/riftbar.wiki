@@ -44,6 +44,8 @@ Configuration for Network Module
 |interval| int |`5`| This modules uses polling. Considered type is seconds.|
 |tooltip| bool |`true`| Whatever to display tooltip on hover or not.|
 |on_click|String|`""`|Command to run when module clicked with LMB.|
+|on_click_right |String|`""`|Command to run when module clicked with RMB.|
+|on_click_middle|String|`""`|Command to run when module clicked with MMB.|
 |interface|String|`""`|Choose a specific network interface.|
 
 Available css classes are: `.module, network`
@@ -105,6 +107,8 @@ Configuration for Battery Module
 |interval|int|`30`|This modules uses polling. Considered type is seconds.|
 |tooltip|bool|`true`|Whatever to display tooltip on hover or not.|
 |on_click|String|`""`|Command to run when module clicked with LMB.|
+|on_click_right |String|`""`|Command to run when module clicked with RMB.|
+|on_click_middle|String|`""`|Command to run when module clicked with MMB.|
 
 Available css classes are: `.module, .battery`
 Available css childs are: `label`
@@ -129,7 +133,6 @@ Workspaces for Hyprland.
 |icons |String, String|`None`|Sets a icon for active and other workspaces.|
 |min_workspace_count|int|`5`|Determines minimum number of workspace buttons to displayed.|
 |workspace_formatting|int, string|`None`|Uses custom formatting for given workspaces.|
-|on_click|String|Changes workspaces.|Command to run when module clicked with LMB.|
 
 
 Example:
@@ -151,6 +154,9 @@ Displays active windows propeties.
 |length_lim |int |`0`|Set maximum length to be displayed on label. Set 0 to disable|
 |tooltip|bool |`false`| Whatever to display tooltip or not|
 |on_click|String|`""`|Command to run when module clicked with LMB.|
+|on_click_right |String|`""`|Command to run when module clicked with RMB.|
+|on_click_middle|String|`""`|Command to run when module clicked with MMB.|
+
 
 Available css classes are: `.module, .active-window`
 Available css childs are: `label`
@@ -218,6 +224,10 @@ Configuration for Box Module(s)
 |orientation|String|`"horizontal"`|Orientation of GTK box|
 |spacing|int|`10`|Spacing between child widgets of GTK box|
 |on_click|String|`""`|Command to run when module clicked with LMB.|
+|on_click_right |String|`""`|Command to run when module clicked with RMB.|
+|on_click_middle|String|`""`|Command to run when module clicked with MMB.|
+|scroll_up|String|`""`|Command to run when module scrolled up.|
+|scroll_down|String|`""`|Command to run when module scrolled down.|
 
 Name will change according to definition.
 
