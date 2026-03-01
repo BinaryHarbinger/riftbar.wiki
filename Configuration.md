@@ -7,32 +7,31 @@ Riftbar allows you to specify configuration file directory. Here is an example:
 riftbar -c ~/Dotfiles/resources/styles/riftbar/windoesConfig.toml 
 ```
 
-You have to configure module positions before any sections (In the root). Like this:
-
-```toml
-modules_left = ["box/left"]
-modules_center = ["hyprland/workspaces"]
-modules_right = ["box/right", "custom/mako"]
-```
-
 ## Bar
 
 Bar configuration is pretty simple.
 
 | option           | typeof  | default      | description |
 | ---------------- | ------- | -------------| ----------- |
-|position | String |`"top"`| Determines where to place bar available values are: `"top", "bottom"`|
+|modules_{left, center, right} | String |`"top"`| Determines what to place in bar sections.|
+|position | String |`"top"`| Determines where to place bar available values are: `"top", "bottom", "left", "right"`|
 |layer | String |`"top"`| Determines which layer to place bar available values are: `"top", "bottom", "overlay", "background"`|
+|namespace | String |`"top"`| Name to use for layer shell protocol|
 
 Available css classes are: `.riftbar`
 You should set margins and bar height using this css class.
 
 Example:
 ```toml
-[bar]
-position = "top"    # Location of bar: top, bottom
-layer = "top"       # Layer of bar: background, bottom, top, overlay
+[bars.foo] # You can create multiple bars in same configuration file. 
+modules_left = ["box/left"]
+modules_center = ["hyprland/workspaces"]
+modules_right = ["box/right", "custom/mako"]
+position = "top"
+layer = "top"
+namespace = "best_bar_that_is_ever_lived"
 ```
+
 ## Network
 Configuration for Network Module
 | option           | typeof  | default      | description |
