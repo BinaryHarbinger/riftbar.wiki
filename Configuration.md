@@ -14,6 +14,7 @@ Configuration for general options.
 | ---------------- | ------- | -------------| ----------- |
 |enable_ipc|bool|`false`|Enables ipc commands for riftbar.|
 |use_gpu|bool|`false`|Uses GPU acceleration for renderinig.|
+
 Example:
 ```toml
 [general]
@@ -31,8 +32,9 @@ Bar configuration is pretty simple.
 |layer | String |`"top"`|Determines which layer to place bar available values are: `"top", "bottom", "overlay", "background"`|
 |namespace | String |`"top"`|Name to use for layer shell protocol|
 |open_on_launch| bool|`true`|Opens window on launch|
+|margin_{direction}|int|`0`| Sets marigin for directon|
+
 Available css classes are: `.riftbar`
-You should set margins and bar height using this css class.
 
 Example:
 ```toml
