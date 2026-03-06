@@ -7,17 +7,30 @@ Riftbar allows you to specify configuration file directory. Here is an example:
 riftbar -c ~/Dotfiles/resources/styles/riftbar/windoesConfig.toml 
 ```
 
+## General
+Configuration for general options.
+
+| option           | typeof  | default      | description |
+| ---------------- | ------- | -------------| ----------- |
+|enable_ipc|bool|`false`|Enables ipc commands for riftbar.|
+|use_gpu|bool|`false`|Uses GPU acceleration for renderinig.|
+Example:
+```toml
+[general]
+enable_ipc = true
+use_gpu = false
+```
 ## Bar
 
 Bar configuration is pretty simple.
 
 | option           | typeof  | default      | description |
 | ---------------- | ------- | -------------| ----------- |
-|modules_{left, center, right} | String |`"top"`| Determines what to place in bar sections.|
-|position | String |`"top"`| Determines where to place bar available values are: `"top", "bottom", "left", "right"`|
-|layer | String |`"top"`| Determines which layer to place bar available values are: `"top", "bottom", "overlay", "background"`|
-|namespace | String |`"top"`| Name to use for layer shell protocol|
-
+|modules_{left, center, right} | String |`"top"`|Determines what to place in bar sections.|
+|position | String |`"top"`|Determines where to place bar available values are: `"top", "bottom", "left", "right"`|
+|layer | String |`"top"`|Determines which layer to place bar available values are: `"top", "bottom", "overlay", "background"`|
+|namespace | String |`"top"`|Name to use for layer shell protocol|
+|open_on_launch| bool|`true`|Opens window on launch|
 Available css classes are: `.riftbar`
 You should set margins and bar height using this css class.
 
