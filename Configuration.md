@@ -203,13 +203,14 @@ Configuration for Custom Module(s)
 | option           | typeof  | default      | description |
 | ---------------- | ------- | -------------| ----------- |
 |format|String|`"{}"`|Set custom format for custom module. Available placeholders are: '{}'.|
-|interval|int|`1`|This modules uses polling. Considered type is seconds.|
 |on_click|String|`""`|Command to run when module clicked with LMB.|
 |on_click_right |String|`""`|Command to run when module clicked with RMB.|
 |on_click_middle|String|`""`|Command to run when module clicked with MMB.|
 |scroll_up|String|`""`|Command to run when module scrolled up.|
 |scroll_down|String|`""`|Command to run when module scrolled down.|
 |exec|String|`""`|Output of this command replaces format place holder `{}`.|
+|interval|int|`1`|This modules uses polling. Considered type is seconds.|
+|listen|bool|`false`|Executed scripts output will be listened instead of polling.|
 
 Available css classes are: `.custom-module, custom-{module_name}`
 Available css childs are: `label`
@@ -229,6 +230,27 @@ exec = "~/Dotfiles/config/mako/scripts/riftbar.sh"
 interval = 1
 format = "{}"
 ```
+
+## Slider
+| option           | typeof  | default      | description |
+| ---------------- | ------- | -------------| ----------- |
+|scroll_cmd|String|`""`|Command to run when sliders value changed. `{}` will be replaced by value of slider|
+|scroll_step|int|`5`|How many steps to apply when scrolling. (Won't work with commands.)|
+|exec|String|`""`|Output of this command replaces format place holder `{}`.|
+|interval|int|`1`|This modules uses polling. Considered type is seconds.|
+|listen|bool|`false`|Executed scripts output will be listened instead of polling.|
+
+Available css classes are: `.slider-module, slider-{module_name}`
+Look here for css structure: [GTK4-Docs](https://docs.gtk.org/gtk4/class.Scale.html) 
+
+Example:
+```toml
+[sliders.osd]
+listen = true
+exec = "bash ~/Dotfiles/scripts/vol_osd.sh"
+scroll_cmd = "pamixer --set-volume {}"
+```
+
 
 ## Box
 Configuration for Box Module(s)
